@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>B2 Cambridge Writing Tutor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      colour: #0f172a;
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: centre;
+      align-items: stretch;
+      padding: 1rem;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1rem;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      border: 1px solid #1f2937;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 0.4rem 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: #0ea5e9;
+      colour: #0f172a;
+      color: #0f172a;
+      font-weight: 600;
+      margin-left: 0.4rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    select, input[type="number"], textarea, input[type="text"] {
+      width: 100%;
+      border-radius: 0.6rem;
+      border: 1px solid #374151;
+      padding: 0.55rem 0.7rem;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+
+    textarea {
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.5;
+      font-family: inherit;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: centre;
+      gap: 0.35rem;
+      background: #0ea5e9;
+      colour: #0f172a;
+      color: #0f172a;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      margin-right: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .btn.secondary {
+      background: #111827;
+      colour: #e5e7eb;
+      color: #e5e7eb;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      border: 1px solid #374151;
+    }
+
+    .btn.danger {
+      background: #ef4444;
+      box-shadow: 0 10px 25px rgba(248, 113, 113, 0.35);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+    }
+
+    .small-text {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      color: #9ca3af;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr;
+      gap: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      cursor: pointer;
+      color: #9ca3af;
+    }
+
+    .tab-btn.active {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
+      colour: #0f172a;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .tab-panel {
+      display: none;
+      font-size: 0.88rem;
+      color: #d1d5db;
+      line-height: 1.5;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .prompt-text {
+      white-space: pre-wrap;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-top: 0.4rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.15rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      border: 1px dashed #4b5563;
+      color: #9ca3af;
+    }
+
+    .progress {
+      margin-top: 0.4rem;
+    }
+
+    .progress-bar-wrapper {
+      height: 8px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #111827;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      transition: width 0.3s ease;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: centre;
+      gap: 0.5rem;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .metric-pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      color: #9ca3af;
+    }
+
+    .history-list {
+      margin-top: 0.4rem;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+
+    .history-item {
+      padding: 0.35rem 0.4rem;
+      border-radius: 0.6rem;
+      border: 1px solid #1f2937;
+      background: #020617;
+      margin-bottom: 0.3rem;
+    }
+
+    .history-item-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .history-item-title {
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .history-meta {
+      color: #9ca3af;
+      font-size: 0.76rem;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      font-size: 0.7rem;
+      margin-left: 0.2rem;
+    }
+
+    .status-text {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.35rem;
+      min-height: 1rem;
+    }
+
+    .status-text.ok {
+      color: #22c55e;
+    }
+
+    .status-text.error {
+      color: #f97316;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        padding: 0.5rem;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="card sidebar">
+      <div>
+        <h1>B2 Writing Tutor <span class="tag">Cambridge</span></h1>
+        <p class="small-text">Choose a task, read the model, write your version and track your progress over time.</p>
+      </div>
+
+      <div>
+        <label for="taskSelect">1 · Choose writing task</label>
+        <select id="taskSelect"></select>
+        <div class="pill-row" id="taskMeta"></div>
+      </div>
+
+      <div>
+        <label>2 · Study the support</label>
+        <p class="small-text">Use examples, planning help and checklists before you start writing.</p>
+      </div>
+
+      <div>
+        <label>3 · Write & self‑assess</label>
+        <p class="small-text">Aim for 140–190 words. Use the checklist to evaluate your work like an examiner.</p>
+      </div>
+
+      <div>
+        <h2>Continuous assessment</h2>
+        <div class="progress">
+          <div class="flex-between">
+            <span class="small-text">Task coverage</span>
+            <span class="small-text" id="coverageLabel">0 / 0 tasks</span>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="coverageBar"></div>
+          </div>
+        </div>
+        <div class="badge-row" id="badgeRow"></div>
+      </div>
+
+      <div>
+        <button class="btn secondary" id="exportDataBtn" title="Copy your progress as text">📋 Export progress</button>
+        <p class="small-text">Paste it into a document or send it to your teacher.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main">
+      <!-- PROMPT, HELP, MODEL -->
+      <section class="card">
+        <div class="two-cols">
+          <!-- LEFT: TABS WITH CONTENT -->
+          <div>
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="prompt">Task</button>
+              <button class="tab-btn" data-tab="planning">Planning help</button>
+              <button class="tab-btn" data-tab="model">Model answer</button>
+            </div>
+            <div id="tab-prompt" class="tab-panel active">
+              <h3 id="promptTitle"></h3>
+              <p class="prompt-text" id="promptText"></p>
+            </div>
+            <div id="tab-planning" class="tab-panel">
+              <div id="planningContent"></div>
+            </div>
+            <div id="tab-model" class="tab-panel">
+              <p class="small-text">Read this model to notice organisation, range of language and register. Do not copy it in the real exam.</p>
+              <div id="modelContent"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: CHECKLIST & CRITERIA -->
+          <div>
+            <h2>Self‑assessment checklist</h2>
+            <p class="small-text">Tick the boxes after writing. This mirrors the official criteria (Content, Communicative Achievement, Organisation, Language).</p>
+            <ul class="checklist" id="checklist"></ul>
+
+            <div class="metrics">
+              <span class="metric-pill" id="wordCountBadge">🔢 0 words</span>
+              <span class="metric-pill" id="scoreBadge">⭐ Self‑score: 0%</span>
+            </div>
+
+            <div class="badge-row">
+              <span class="badge">Content ✓</span>
+              <span class="badge">Communicative achievement ✓</span>
+              <span class="badge">Organisation ✓</span>
+              <span class="badge">Language ✓</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WRITING AREA & CONTROLS -->
+      <section class="card">
+        <div class="flex-between">
+          <h2>Your writing space</h2>
+          <span class="small-text">Write here as in the real exam. No spelling‑checker in Cambridge!</span>
+        </div>
+
+        <textarea id="answerBox" placeholder="Write your answer here..."></textarea>
+
+        <div class="flex-between">
+          <div>
+            <button class="btn" id="countWordsBtn"><span class="btn-icon">🔢</span> Count words</button>
+            <button class="btn secondary" id="clearBtn"><span class="btn-icon">🧽</span> Clear text</button>
+          </div>
+          <div>
+            <label for="teacherScore">Teacher score (0–20)</label>
+            <input type="number" id="teacherScore" min="0" max="20" step="1" placeholder="--" />
+          </div>
+        </div>
+
+        <div class="flex-between" style="margin-top:0.4rem;">
+          <div>
+            <label for="attemptNotes">Reflection / tutor comments</label>
+            <input type="text" id="attemptNotes" placeholder="What went well? What will you improve next time?" />
+          </div>
+          <div style="text-align:right;">
+            <button class="btn" id="saveAttemptBtn"><span class="btn-icon">💾</span> Save attempt</button>
+          </div>
+        </div>
+        <p id="status" class="status-text"></p>
+      </section>
+
+      <!-- HISTORY / CONTINUOUS ASSESSMENT -->
+      <section class="card">
+        <div class="flex-between">
+          <h2>My writing history</h2>
+          <span class="small-text">Use this with your teacher to see your progress.</span>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div class="flex-between">
+          <span class="small-text" id="historySummary">No attempts yet.</span>
+          <button class="btn danger secondary" id="clearHistoryBtn" title="Remove all saved attempts">🗑 Clear history</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // --- DATABASE OF TASKS, HELP & MODEL ANSWERS ---
+    const tasks = [
+      {
+        id: "article_tiktok",
+        type: "Article",
+        level: "B2",
+        title: "Hooked on TikTok",
+        tags: ["Digital life", "Teens", "Social media"],
+        prompt: "Your school magazine is running a special feature entitled 'Life in the Digital Age'. Write an article describing a new app, online community or digital trend that has had a big impact on young people. Explain what is appealing about it, discuss its benefits and drawbacks, and suggest how your peers can use it in a responsible way.\n\nWrite your article.",
+        planning: {
+          steps: [
+            "Brainstorm ideas (Which app / trend? How does it affect teens?)",
+            "Decide your main opinion (mainly positive / negative / balanced).",
+            "Plan 3–4 paragraphs: introduction, positive points, negative points, advice / conclusion.",
+            "Think of 3–4 informal but natural expressions (On the plus side, To be honest, The best thing is...)."
+          ],
+          usefulLanguage: [
+            "One of the most popular apps nowadays is...",
+            "It allows you to... / It makes it easy to...",
+            "On the plus side, ... / On the negative side, ...",
+            "To sum up, I believe we should...",
+            "If you decide to use it, you should always remember to..."
+          ]
+        },
+        model: `HOOKED ON TIKTOK?\n\nIf you ask most teenagers what they do when they are bored, the answer is usually the same: they open TikTok. This video‑sharing app has become a huge part of our daily lives – sometimes without us even noticing.\n\nOn the one hand, TikTok can be a fantastic source of creativity. You can learn new dance moves, discover quick recipes or even revise grammar in a fun way. Many teenagers have started making their own videos and some of them have even turned their hobby into a part‑time job.\n\nHowever, there is a darker side. Because the videos are so short, it is extremely easy to lose track of time and suddenly realise you have been scrolling for an hour. In addition, not all the content is suitable for younger users, and some people compare themselves negatively to what they see online.\n\nIn my opinion, TikTok is not the enemy, but we need to control how we use it. Setting a daily time limit and turning off notifications can already make a big difference. Used responsibly, it can be entertaining, educational and inspiring, rather than a complete waste of time.`,
+        checklist: [
+          "I wrote an attractive title and spoke directly to the reader.",
+          "I covered all parts of the question (description, pros / cons, advice).",
+          "I used an appropriate informal / semi‑formal style for a school magazine.",
+          "I organised my article into clear paragraphs with topic sentences.",
+          "I used a range of linkers (on the one hand, however, in my opinion, etc.).",
+          "I used some advanced vocabulary about technology and feelings.",
+          "I checked basic grammar (tenses, word order, subject–verb agreement)."
+        ]
+      },
+      {
+        id: "email_exchange",
+        type: "Email",
+        level: "B2",
+        title: "Reply: School exchange in the UK",
+        tags: ["Informal email", "School", "Travel"],
+        prompt: "You have received this email from your English friend, Alex:\n\nFrom: Alex\nSubject: School exchange\n\nHi,\n\nOur school is organising a two‑week exchange visit to your country and my class is coming! We will stay with local families and go to lessons with you.\n\nCould you tell me what Spanish teenagers normally do after school? Also, what clothes should I pack for the weather at that time of year? Finally, is there anything small I could bring from the UK for your family?\n\nWrite soon,\nAlex\n\nWrite your email.",
+        planning: {
+          steps: [
+            "Underline the three things you must answer (after‑school activities, clothes, present).",
+            "Decide how friendly your relationship is and choose an informal greeting and closing.",
+            "Plan one short paragraph for each question.",
+            "Think of 2–3 follow‑up questions to keep the conversation going."
+          ],
+          usefulLanguage: [
+            "Great to hear from you! / It was lovely to get your email.",
+            "After school we usually...",
+            "You definitely need to bring... because...",
+            "My family would love something like...",
+            "Anyway, I'd better go now. Write back and tell me ..."
+          ]
+        },
+        model: `Hi Alex,\n\nIt was great to get your email – I'm really excited that you're coming to Spain! I'm sure you're going to love it here.\n\nAfter school, most teenagers either go to extra classes, such as music or languages, or they meet friends in the town centre. At the weekend we often go for a walk, play football in the park or just hang out in a café. Don't worry, we'll find plenty of things to do together.\n\nAs for clothes, it will probably be quite warm during the day but cooler in the evenings. I'd recommend packing T‑shirts and jeans, as well as a light jacket and a hoodie. Comfortable trainers are a must because we'll be walking a lot.\n\nMy family would really appreciate something typically British. Perhaps you could bring some tea or a small box of biscuits from your favourite brand. They're crazy about English snacks!\n\nAnyway, I've got to go and finish my homework. Write back and tell me when you know the exact dates of your trip.\n\nBye for now,\nJuan`,
+        checklist: [
+          "I used an appropriate greeting and closing for an informal email.",
+          "I answered all Alex's questions clearly and completely.",
+          "I used contractions (I'm, we'll, don't) to sound natural and friendly.",
+          "I organised my email into short, logical paragraphs.",
+          "I used informal linkers (by the way, anyway, as for...).",
+          "I added at least one or two extra questions to keep the conversation going.",
+          "I checked my spelling and punctuation, especially in names and places."
+        ]
+      },
+      {
+        id: "review_film",
+        type: "Review",
+        level: "B2",
+        title: "Film review for a school website",
+        tags: ["Review", "Films", "Recommendation"],
+        prompt: "Your English teacher has asked you to write a review for the school website about a film you have seen recently. Your review should say what the film is about, what you liked and disliked, and whether you would recommend it to other students.\n\nWrite your review.",
+        planning: {
+          steps: [
+            "Choose a film you know well (or invent one).",
+            "Make notes: genre, setting, main characters, basic plot.",
+            "Decide 2–3 positive points and 1–2 negative points.",
+            "Think of a clear recommendation in the last paragraph."
+          ],
+          usefulLanguage: [
+            "The film is set in... / The story takes place in...",
+            "The main character is... who...",
+            "One of the best things about the film is...",
+            "However, I was a bit disappointed by...",
+            "Overall, I would definitely recommend it to anyone who enjoys..."
+          ]
+        },
+        model: `A SURPRISINGLY MOVING SUPERHERO FILM\n\nAt first sight, *Guardians of the Galaxy Vol. 3* looks like just another action film full of explosions and silly jokes. However, it turned out to be one of the most emotional superhero films I have ever seen.\n\nThe story focuses on Rocket, a genetically modified raccoon, and his tragic past. While the team flies through space trying to save his life, we see flashbacks of the cruel experiments that turned him into a talking animal. The film is set on several different planets and the special effects are impressive.\n\nWhat I liked most was the balance between humour and serious moments. The characters constantly make fun of each other, but there are also scenes which are surprisingly dark and thought‑provoking. On the other hand, the film is quite long and some action scenes feel unnecessary.\n\nIn spite of this, I would definitely recommend it to anyone who enjoys science‑fiction and doesn't mind a few tears. Even if you're not a huge Marvel fan, you might be surprised by how touching this film is.`,
+        checklist: [
+          "I began with an engaging title and introduction.",
+          "I mentioned the basic information (title, genre, setting, main characters).",
+          "I described both positive and negative points.",
+          "I used descriptive adjectives and adverbs to express my opinion.",
+          "I used a range of narrative / review language (set in, focuses on, on the other hand, overall).",
+          "I finished with a clear recommendation.",
+          "I respected the word limit and checked for repetition."
+        ]
+      },
+      {
+        id: "essay_discussion",
+        type: "Essay",
+        level: "B2",
+        title: "Opinion essay: Homework at secondary school",
+        tags: ["Essay", "School", "Opinion"],
+        prompt: "Your teacher has asked you to write an essay answering this question:\n\n'Should secondary school students get homework every day?'\n\nWrite an essay giving your opinion. The best essays will show clear organisation and a range of vocabulary and grammar.\n\nWrite your essay.",
+        planning: {
+          steps: [
+            "Decide your position (in favour / against / balanced).",
+            "Plan 4 paragraphs: introduction, argument 1, argument 2, conclusion.",
+            "Support each argument with an example or personal experience.",
+            "Use neutral, formal language (no contractions)."
+          ],
+          usefulLanguage: [
+            "On the one hand, ... / On the other hand, ...",
+            "It is often argued that...",
+            "From my point of view, ...",
+            "In addition, / Moreover, / Furthermore, ...",
+            "To conclude, it seems to me that..."
+          ]
+        },
+        model: `There is a lot of debate nowadays about whether secondary school students should receive homework every day. While some people claim that homework is essential for academic success, others believe that it causes unnecessary stress and prevents teenagers from enjoying their free time.\n\nOn the one hand, regular homework can help students practise what they have learnt in class and develop good study habits. For example, short daily tasks in subjects like mathematics or foreign languages make it easier to remember new concepts. In addition, homework allows teachers to see who has understood the lesson and who may need extra support.\n\nOn the other hand, too much homework can have a negative effect on students' mental health. Many teenagers already spend six or seven hours a day at school, so it seems unreasonable to expect them to do several more hours of work in the evening. As a result, they may sleep less, feel anxious and have fewer opportunities to do sport or spend time with their families.\n\nIn conclusion, I believe that homework can be useful, but only in moderation. Instead of giving long, repetitive exercises every day, teachers should set shorter, more meaningful tasks a few times a week. In this way, students can benefit from extra practice without feeling constantly under pressure.`,
+        checklist: [
+          "I wrote in a neutral, formal style (no contractions, no slang).",
+          "I stated the topic clearly in the introduction.",
+          "I presented at least two well‑developed arguments.",
+          "I used linking expressions to organise my essay logically.",
+          "I used complex sentences and a range of grammar structures.",
+          "I ended with a clear conclusion which answers the question.",
+          "I checked for common mistakes (subject–verb agreement, articles, punctuation)."
+        ]
+      }
+    ];
+
+    // --- STATE & HELPERS ---
+    const STORAGE_KEY = "b2_writing_tutor_attempts_v1";
+
+    function loadAttempts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        console.error("Error loading attempts", e);
+        return [];
+      }
+    }
+
+    function saveAttempts(attempts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(attempts));
+    }
+
+    function formatDateTime(date) {
+      return date.toLocaleString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function countWords(text) {
+      return (text.trim().match(/\b\w+\b/g) || []).length;
+    }
+
+    function getTaskById(id) {
+      return tasks.find(t => t.id === id);
+    }
+
+    // --- DOM ELEMENTS ---
+    const taskSelect = document.getElementById("taskSelect");
+    const taskMeta = document.getElementById("taskMeta");
+    const promptTitle = document.getElementById("promptTitle");
+    const promptText = document.getElementById("promptText");
+    const planningContent = document.getElementById("planningContent");
+    const modelContent = document.getElementById("modelContent");
+    const checklistEl = document.getElementById("checklist");
+    const answerBox = document.getElementById("answerBox");
+    const wordCountBadge = document.getElementById("wordCountBadge");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const statusEl = document.getElementById("status");
+    const teacherScoreInput = document.getElementById("teacherScore");
+    const attemptNotesInput = document.getElementById("attemptNotes");
+    const historyList = document.getElementById("historyList");
+    const historySummary = document.getElementById("historySummary");
+    const coverageLabel = document.getElementById("coverageLabel");
+    const coverageBar = document.getElementById("coverageBar");
+    const badgeRow = document.getElementById("badgeRow");
+
+    const countWordsBtn = document.getElementById("countWordsBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const saveAttemptBtn = document.getElementById("saveAttemptBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const exportDataBtn = document.getElementById("exportDataBtn");
+
+    // --- INITIALISE TASK SELECT ---
+    function initTaskSelect() {
+      tasks.forEach(task => {
+        const opt = document.createElement("option");
+        opt.value = task.id;
+        opt.textContent = `${task.type}: ${task.title}`;
+        taskSelect.appendChild(opt);
+      });
+      if (tasks[0]) {
+        taskSelect.value = tasks[0].id;
+        loadTask(tasks[0].id);
+      }
+    }
+
+    // --- RENDER TASK ---
+    function loadTask(taskId) {
+      const task = getTaskById(taskId);
+      if (!task) return;
+
+      // meta
+      taskMeta.innerHTML = "";
+      const levelPill = document.createElement("span");
+      levelPill.className = "pill";
+      levelPill.textContent = `Level: ${task.level}`;
+      taskMeta.appendChild(levelPill);
+
+      task.tags.forEach(tag => {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = tag;
+        taskMeta.appendChild(pill);
+      });
+
+      // prompt
+      promptTitle.textContent = `${task.type}: ${task.title}`;
+      promptText.textContent = task.prompt;
+
+      // planning
+      planningContent.innerHTML = "";
+      const stepsTitle = document.createElement("h3");
+      stepsTitle.textContent = "Planning steps";
+      planningContent.appendChild(stepsTitle);
+      const stepsList = document.createElement("ol");
+      stepsList.style.margin = "0.3rem 0 0.4rem";
+      stepsList.style.paddingLeft = "1.2rem";
+      task.planning.steps.forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        li.style.marginBottom = "0.2rem";
+        stepsList.appendChild(li);
+      });
+      planningContent.appendChild(stepsList);
+
+      const langTitle = document.createElement("h3");
+      langTitle.textContent = "Useful language";
+      planningContent.appendChild(langTitle);
+      const langList = document.createElement("ul");
+      langList.style.margin = "0.3rem 0 0";
+      langList.style.paddingLeft = "1.1rem";
+      task.planning.usefulLanguage.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        li.style.marginBottom = "0.15rem";
+        langList.appendChild(li);
+      });
+      planningContent.appendChild(langList);
+
+      // model
+      modelContent.textContent = task.model;
+
+      // checklist
+      checklistEl.innerHTML = "";
+      task.checklist.forEach((item, idx) => {
+        const li = document.createElement("li");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.dataset.index = idx;
+        checkbox.addEventListener("change", updateSelfScore);
+        const label = document.createElement("span");
+        label.textContent = item;
+        li.appendChild(checkbox);
+        li.appendChild(label);
+        checklistEl.appendChild(li);
+      });
+
+      // reset metrics
+      updateWordCount();
+      updateSelfScore();
+      setStatus("");
+    }
+
+    function updateWordCount() {
+      const count = countWords(answerBox.value);
+      wordCountBadge.textContent = `🔢 ${count} word${count === 1 ? "" : "s"}`;
+      return count;
+    }
+
+    function updateSelfScore() {
+      const boxes = checklistEl.querySelectorAll("input[type='checkbox']");
+      if (boxes.length === 0) {
+        scoreBadge.textContent = "⭐ Self‑score: 0%";
+        return 0;
+      }
+      let checked = 0;
+      boxes.forEach(b => { if (b.checked) checked++; });
+      const score = Math.round((checked / boxes.length) * 100);
+      scoreBadge.textContent = `⭐ Self‑score: ${score}%`;
+      return score;
+    }
+
+    function setStatus(msg, type = "") {
+      statusEl.textContent = msg;
+      statusEl.classList.remove("ok", "error");
+      if (type === "ok") statusEl.classList.add("ok");
+      if (type === "error") statusEl.classList.add("error");
+    }
+
+    // --- HISTORY & CONTINUOUS ASSESSMENT ---
+    function renderHistory() {
+      const attempts = loadAttempts();
+      historyList.innerHTML = "";
+
+      if (attempts.length === 0) {
+        historySummary.textContent = "No attempts yet.";
+      } else {
+        historySummary.textContent = `${attempts.length} saved attempt${attempts.length === 1 ? "" : "s"}.`;
+      }
+
+      attempts
+        .slice()
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .forEach(att => {
+          const task = getTaskById(att.taskId) || { type: "Task", title: "(deleted)" };
+          const item = document.createElement("div");
+          item.className = "history-item";
+
+          const header = document.createElement("div");
+          header.className = "history-item-header";
+
+          const title = document.createElement("div");
+          title.className = "history-item-title";
+          title.textContent = `${task.type}: ${task.title}`;
+
+          const metaRight = document.createElement("div");
+          metaRight.className = "history-meta";
+          metaRight.textContent = formatDateTime(new Date(att.timestamp));
+
+          header.appendChild(title);
+          header.appendChild(metaRight);
+          item.appendChild(header);
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "history-meta";
+          const wc = document.createElement("span");
+          wc.textContent = `Words: ${att.wordCount}`;
+          metaRow.appendChild(wc);
+
+          const chips = document.createElement("span");
+          if (att.selfScore !== null) {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = `Self: ${att.selfScore}%`;
+            chips.appendChild(chip);
+          }
+          if (typeof att.teacherScore === "number" && !isNaN(att.teacherScore)) {
+            const chip2 = document.createElement("span");
+            chip2.className = "chip";
+            chip2.textContent = `Teacher: ${att.teacherScore}/20`;
+            chips.appendChild(chip2);
+          }
+          metaRow.appendChild(chips);
+          item.appendChild(metaRow);
+
+          if (att.notes) {
+            const notes = document.createElement("div");
+            notes.className = "history-meta";
+            notes.textContent = `Notes: ${att.notes}`;
+            item.appendChild(notes);
+          }
+
+          historyList.appendChild(item);
+        });
+
+      updateCoverage(attempts);
+    }
+
+    function updateCoverage(attempts) {
+      const totalTasks = tasks.length;
+      const taskIds = new Set(attempts.map(a => a.taskId));
+      const done = taskIds.size;
+      coverageLabel.textContent = `${done} / ${totalTasks} tasks`; // number of tasks with at least one attempt
+      const percentage = totalTasks === 0 ? 0 : Math.round((done / totalTasks) * 100);
+      coverageBar.style.width = `${percentage}%`;
+
+      // badges
+      badgeRow.innerHTML = "";
+      if (attempts.length >= 1) {
+        const b1 = document.createElement("span");
+        b1.className = "badge";
+        b1.textContent = "Getting started";
+        badgeRow.appendChild(b1);
+      }
+      if (attempts.length >= 4) {
+        const b2 = document.createElement("span");
+        b2.className = "badge";
+        b2.textContent = "Consistent writer";
+        badgeRow.appendChild(b2);
+      }
+      if (attempts.length >= 8 && done === totalTasks) {
+        const b3 = document.createElement("span");
+        b3.className = "badge";
+        b3.textContent = "Exam ready";
+        badgeRow.appendChild(b3);
+      }
+    }
+
+    function saveCurrentAttempt() {
+      const taskId = taskSelect.value;
+      const text = answerBox.value;
+      const wordCount = countWords(text);
+      const selfScore = updateSelfScore();
+      const teacherScoreRaw = teacherScoreInput.value.trim();
+      const teacherScore = teacherScoreRaw === "" ? null : Number(teacherScoreRaw);
+      const notes = attemptNotesInput.value.trim();
+
+      if (wordCount === 0) {
+        setStatus("Write something before saving.", "error");
+        return;
+      }
+
+      const attempt = {
+        id: Date.now() + "_" + Math.random().toString(16).slice(2),
+        taskId,
+        wordCount,
+        selfScore,
+        teacherScore,
+        notes,
+        timestamp: Date.now()
+      };
+
+      const attempts = loadAttempts();
+      attempts.push(attempt);
+      saveAttempts(attempts);
+      renderHistory();
+      setStatus("Attempt saved successfully.", "ok");
+    }
+
+    function clearHistory() {
+      if (!confirm("Are you sure you want to delete all saved attempts?")) return;
+      saveAttempts([]);
+      renderHistory();
+      setStatus("History cleared.", "ok");
+    }
+
+    function exportData() {
+      const attempts = loadAttempts();
+      if (attempts.length === 0) {
+        setStatus("No data to export yet.", "error");
+        return;
+      }
+      let lines = ["B2 Writing Tutor – Progress export", ""]; // header
+      attempts
+        .slice()
+        .sort((a, b) => a.timestamp - b.timestamp)
+        .forEach((att, index) => {
+          const task = getTaskById(att.taskId) || { type: "Task", title: "(deleted)" };
+          lines.push(`Attempt ${index + 1}`);
+          lines.push(`Task: ${task.type} – ${task.title}`);
+          lines.push(`Date: ${formatDateTime(new Date(att.timestamp))}`);
+          lines.push(`Words: ${att.wordCount}`);
+          if (att.selfScore !== null) lines.push(`Self‑assessment: ${att.selfScore}%`);
+          if (typeof att.teacherScore === "number" && !isNaN(att.teacherScore)) {
+            lines.push(`Teacher mark: ${att.teacherScore}/20`);
+          }
+          if (att.notes) lines.push(`Notes: ${att.notes}`);
+          lines.push("");
+        });
+
+      const exportText = lines.join("\n");
+
+      // try to copy to clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(exportText).then(() => {
+          setStatus("Progress copied to clipboard. Paste it into a document.", "ok");
+        }).catch(() => {
+          setStatus("Could not copy automatically. Select and copy the text manually.", "error");
+          alert(exportText);
+        });
+      } else {
+        alert(exportText);
+        setStatus("Text shown in a pop‑up. Copy and paste it.", "ok");
+      }
+    }
+
+    // --- EVENT LISTENERS ---
+    taskSelect.addEventListener("change", () => {
+      loadTask(taskSelect.value);
+    });
+
+    countWordsBtn.addEventListener("click", () => {
+      const count = updateWordCount();
+      if (count < 140) {
+        setStatus("You are under the minimum word limit (140 words).", "error");
+      } else if (count > 190) {
+        setStatus("You are over the maximum word limit (190 words).", "error");
+      } else {
+        setStatus("Good! Your answer is within the word limit.", "ok");
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (!confirm("Clear the current text?")) return;
+      answerBox.value = "";
+      updateWordCount();
+      setStatus("Text cleared.", "ok");
+    });
+
+    saveAttemptBtn.addEventListener("click", saveCurrentAttempt);
+    clearHistoryBtn.addEventListener("click", clearHistory);
+    exportDataBtn.addEventListener("click", exportData);
+    answerBox.addEventListener("input", () => {
+      updateWordCount();
+    });
+
+    // Tabs logic
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("tab-" + tab).classList.add("active");
+      });
+    });
+
+    // --- INIT ---
+    initTaskSelect();
+    renderHistory();
+  </script>
+</body>
+</html>
